@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Resilient Roots — Indigenous Construction for Sustainability</title>
+<meta name="description" content="A 6-session community workshop teaching Super Adobe earth-shelter construction in Jamaica. Led by Rev. Dr. Edonna Alexandria, TasKiGi Creek Territory Nation State."/>
+<meta property="og:title" content="Resilient Roots — Indigenous Construction for Sustainability"/>
+<meta property="og:description" content="Build hurricane-resistant earth domes with your own hands. 6-session workshop. St. Elizabeth Parish, Jamaica. JMD 3,500 per session."/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:wght@300;400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --teal: #1A6B5A;
+  --teal-dark: #0e4436;
+  --teal-light: #E6F4F1;
+  --gold: #C8942A;
+  --gold-light: #FDF5E6;
+  --cream: #FAFAF5;
+  --dark: #1a1a1a;
+  --mid: #555;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--cream);
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(155deg, var(--teal-dark) 0%, var(--teal) 55%, #2d7a60 100%);
+  padding: 80px 32px 72px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 60px solid rgba(255,255,255,0.04);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  border: 40px solid rgba(200,148,42,0.08);
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(200,148,42,0.2);
+  border: 1px solid rgba(200,148,42,0.6);
+  color: #FFD980;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  font-family: 'DM Mono', monospace;
+}
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1.05;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.hero h1 em { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.88);
+  margin: 0 auto 32px;
+  max-width: 520px;
+  line-height: 1.6;
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+.hero-pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.88);
+  font-size: 0.82rem;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.04em;
+}
+.hero-pill strong { color: var(--gold); }
+
+/* MAIN CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: -40px auto 0;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+.card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  transition: transform 0.25s, box-shadow 0.25s;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 56px rgba(0,0,0,0.18);
+}
+.card-top {
+  padding: 32px 28px 24px;
+  flex: 1;
+}
+.card-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+.card-icon.teal { background: var(--teal-light); }
+.card-icon.gold { background: var(--gold-light); }
+.card-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--teal-dark);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.card p {
+  font-size: 0.93rem;
+  color: var(--mid);
+  line-height: 1.7;
+}
+.card-footer {
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.card-footer.teal { background: var(--teal-light); }
+.card-footer.gold { background: var(--gold-light); }
+.card-cta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.card-footer.teal .card-cta { color: var(--teal-dark); }
+.card-footer.gold .card-cta { color: var(--earth, #6B3A1F); }
+.card-arrow {
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+}
+.card:hover .card-arrow { transform: translateX(5px); }
+
+/* INFO STRIP */
+.info-strip {
+  background: var(--teal-dark);
+  color: white;
+  padding: 52px 32px;
+  margin-top: 64px;
+}
+.info-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+  text-align: center;
+}
+.info-item {}
+.info-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.info-label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.65);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ABOUT STRIP */
+.about {
+  max-width: 900px;
+  margin: 64px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: flex-start;
+}
+.about-avatar {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+  flex-shrink: 0;
+}
+.about-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 2px;
+}
+.about-title {
+  font-size: 0.78rem;
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 10px;
+}
+.about-text {
+  font-size: 0.92rem;
+  color: var(--mid);
+  line-height: 1.7;
+  max-width: 640px;
+}
+.creds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+.cred {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-size: 0.75rem;
+  padding: 3px 11px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* CONTACT */
+.contact {
+  background: white;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  padding: 52px 32px;
+  text-align: center;
+}
+.contact h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--teal-dark);
+  margin-bottom: 8px;
+}
+.contact p { color: var(--mid); font-size: 0.95rem; margin-bottom: 20px; }
+.contact-email {
+  display: inline-block;
+  background: var(--teal-dark);
+  color: white;
+  padding: 13px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  transition: background 0.2s;
+}
+.contact-email:hover { background: var(--teal); }
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 0.8rem;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+}
+footer strong { color: var(--gold); }
+
+@media (max-width: 600px) {
+  .about { grid-template-columns: 1fr; }
+  .about-avatar { display: none; }
+  .hero h1 { font-size: 2.6rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">TasKiGi Creek Territory Nation State · Jamaica College of Wellness</div>
+  <h1>Resilient<br/><em>Roots</em></h1>
+  <p class="hero-sub">Indigenous Construction for Sustainability — Learn to build hurricane-resistant Super Adobe earth domes with your own hands.</p>
+  <div class="hero-pills">
+    <div class="hero-pill"><strong>6</strong> Sessions</div>
+    <div class="hero-pill">Jamaica, West Indies</div>
+    <div class="hero-pill"><strong>JMD 3,500</strong> per session</div>
+    <div class="hero-pill">Pilot Site: <strong>St. Elizabeth Parish</strong></div>
+    <div class="hero-pill">Sovereign Earth-Architect Certification</div>
+  </div>
+</div>
+
+<div class="cards">
+  <a href="resilient-roots-workshop.html" class="card">
+    <div class="card-top">
+      <div class="card-icon teal">🏗️</div>
+      <div class="card-label">Workshop Programme</div>
+      <h2>The Full Workshop & Pricing</h2>
+      <p>Everything about the six-session programme — session details, per-session pricing, the St. Elizabeth pilot site, certification, and how to register.</p>
+    </div>
+    <div class="card-footer teal">
+      <span class="card-cta">Explore the Workshop</span>
+      <span class="card-arrow">→</span>
+    </div>
+  </a>
+
+  <a href="resilient-roots-curriculum.html" class="card">
+    <div class="card-top">
+      <div class="card-icon gold">📖</div>
+      <div class="card-label">Participant Curriculum</div>
+      <h2>The Curriculum Workbook</h2>
+      <p>The full participant ebook — science of tensile strength and the catenary arch, step-by-step build guides for all six sessions, reflection prompts, and the Builder's Glossary.</p>
+    </div>
+    <div class="card-footer gold">
+      <span class="card-cta">View the Curriculum</span>
+      <span class="card-arrow">→</span>
+    </div>
+  </a>
+</div>
+
+<div class="info-strip">
+  <div class="info-inner">
+    <div class="info-item">
+      <div class="info-num">6</div>
+      <div class="info-label">Workshop Sessions</div>
+    </div>
+    <div class="info-item">
+      <div class="info-num">30hrs</div>
+      <div class="info-label">Hands-On Training</div>
+    </div>
+    <div class="info-item">
+      <div class="info-num">165+</div>
+      <div class="info-label">MPH Wind Resistance</div>
+    </div>
+    <div class="info-item">
+      <div class="info-num">20,000L</div>
+      <div class="info-label">Cistern Water Supply</div>
+    </div>
+    <div class="info-item">
+      <div class="info-num">JMD 3,500</div>
+      <div class="info-label">Per Session Fee</div>
+    </div>
+  </div>
+</div>
+
+<div class="about">
+  <div class="about-avatar">🌺</div>
+  <div>
+    <div class="about-name">Rev. Dr. Edonna Alexandria</div>
+    <div class="about-title">Prof. Ama Maat-Kare · Lead Facilitator & Founder</div>
+    <div class="about-text">Matriarch of the TasKiGi Creek Territory Nation State, Founder of the Jamaica College of Wellness, and one of the few Super Adobe-trained practitioners in the Caribbean — with coursework from the Cal-Earth Institute, Skill Set, and two weeks of hands-on onsite construction training in Guatemala. 22 years of community health, indigenous sovereignty, and institution-building across Jamaica, Uganda, and the Caribbean.</div>
+    <div class="creds">
+      <span class="cred">PhD</span>
+      <span class="cred">Doctorate of Divinity</span>
+      <span class="cred">Doctorate of Metaphysics</span>
+      <span class="cred">🏗️ Onsite Build Training — Guatemala</span>
+      <span class="cred">Former MOH Consultant</span>
+      <span class="cred">27 Published Works</span>
+    </div>
+  </div>
+</div>
+
+<div class="contact">
+  <h3>Register · Partner · Enquire</h3>
+  <p>For workshop registration, scholarship applications, institutional bookings, grant partnerships, or media enquiries:</p>
+  <a href="mailto:taskigicreek@proton.me" class="contact-email">taskigicreek@proton.me</a>
+</div>
+
+<footer>
+  <strong>Resilient Roots: Indigenous Construction for Sustainability</strong><br/>
+  © 2026 TasKiGi E-Star Ecclesiastical International Special Needs Trust · The 3313 Collective<br/>
+  TasKiGi Creek Territory Nation State · Jamaica College of Wellness · St. Thomas Parish, Jamaica<br/>
+  IP Reg: 33136000000 · ∑=7
+</footer>
+
+</body>
+</html>

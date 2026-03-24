@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Resilient Roots — Participant Curriculum Workbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --teal: #1A6B5A;
+  --teal-dark: #0e4436;
+  --teal-light: #E6F4F1;
+  --gold: #C8942A;
+  --gold-light: #FDF5E6;
+  --earth: #6B3A1F;
+  --earth-light: #F5EDE6;
+  --cream: #FAFAF5;
+  --paper: #FFFEF8;
+  --dark: #1a1a1a;
+  --mid: #4a4a4a;
+  --rule: #D4C5A9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lora', Georgia, serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* ── NAVIGATION ─────────────────────────────────────────────────────── */
+.toc-sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 240px;
+  background: var(--teal-dark);
+  padding: 28px 0;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+}
+.toc-brand {
+  padding: 0 20px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 16px;
+}
+.toc-brand-title {
+  font-family: 'Playfair Display', serif;
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.toc-brand-sub {
+  color: var(--gold);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+.toc-item {
+  display: block;
+  padding: 8px 20px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-family: 'DM Mono', monospace;
+  line-height: 1.4;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+}
+.toc-item:hover, .toc-item.active {
+  color: white;
+  background: rgba(255,255,255,0.07);
+  border-left-color: var(--gold);
+}
+.toc-item.session { color: var(--gold); font-weight: 500; margin-top: 6px; }
+.toc-num { color: rgba(255,255,255,0.3); margin-right: 6px; font-size: 0.75rem; }
+
+/* ── MAIN CONTENT ───────────────────────────────────────────────────── */
+.main {
+  margin-left: 240px;
+  min-height: 100vh;
+}
+
+/* ── COVER ──────────────────────────────────────────────────────────── */
+.cover {
+  background: linear-gradient(160deg, var(--teal-dark) 0%, var(--teal) 55%, #2a7a60 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 60px solid rgba(255,255,255,0.04);
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  right: 80px; bottom: 80px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  border: 40px solid rgba(200,148,42,0.12);
+}
+.cover-tag {
+  background: rgba(200,148,42,0.2);
+  border: 1px solid rgba(200,148,42,0.6);
+  color: #FFD980;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  font-family: 'DM Mono', monospace;
+  display: inline-block;
+}
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1.0;
+  margin-bottom: 8px;
+}
+.cover-title em { color: var(--gold); font-style: italic; }
+.cover-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: rgba(255,255,255,0.8);
+  font-style: italic;
+  margin-bottom: 32px;
+  max-width: 500px;
+  line-height: 1.5;
+}
+.cover-rule { width: 80px; height: 3px; background: var(--gold); border-radius: 2px; margin-bottom: 32px; }
+.cover-meta { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 2; }
+.cover-meta strong { color: rgba(255,255,255,0.9); }
+.cover-edition {
+  position: absolute;
+  bottom: 40px; right: 80px;
+  color: rgba(255,255,255,0.3);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── PAGE SECTIONS ──────────────────────────────────────────────────── */
+.page {
+  background: var(--paper);
+  min-height: 100vh;
+  padding: 72px 80px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.page-alt { background: var(--cream); }
+.page-earth { background: var(--earth-light); }
+.page-num {
+  position: absolute;
+  top: 32px; right: 80px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: #bbb;
+  letter-spacing: 0.1em;
+}
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+h1.chapter {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--teal-dark);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+h1.chapter em { color: var(--gold); font-style: italic; }
+h2.section-head {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--teal-dark);
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--teal-light);
+}
+h3.sub-head {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--earth);
+  margin: 28px 0 10px;
+}
+.rule { height: 2px; background: linear-gradient(90deg, var(--teal), var(--gold) 60%, transparent); border: none; margin: 20px 0 32px; width: 100px; border-radius: 1px; }
+p { color: var(--mid); margin-bottom: 14px; max-width: 680px; }
+p.wide { max-width: 100%; }
+strong { color: var(--dark); }
+
+/* ── CALLOUT BOXES ──────────────────────────────────────────────────── */
+.callout {
+  border-left: 4px solid var(--teal);
+  background: var(--teal-light);
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 0 8px 8px 0;
+  max-width: 680px;
+}
+.callout.gold { border-left-color: var(--gold); background: var(--gold-light); }
+.callout.earth { border-left-color: var(--earth); background: var(--earth-light); }
+.callout-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.callout.gold .callout-label { color: var(--earth); }
+.callout.earth .callout-label { color: var(--earth); }
+.callout p { color: var(--mid); margin: 0; max-width: 100%; font-size: 0.97rem; }
+
+/* ── SCIENCE DIAGRAMS (CSS) ─────────────────────────────────────────── */
+.diagram-wrap {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 32px;
+  margin: 28px 0;
+  max-width: 680px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.diagram-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 20px;
+  color: #999;
+}
+.arch-svg { width: 100%; max-width: 400px; display: block; margin: 0 auto; }
+
+/* ── STEP BOXES ─────────────────────────────────────────────────────── */
+.steps { list-style: none; padding: 0; max-width: 680px; margin: 20px 0; }
+.step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.step-num {
+  width: 44px; height: 44px;
+  background: var(--teal);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-content h4 { font-family: 'Playfair Display', serif; color: var(--teal-dark); font-size: 1rem; margin-bottom: 4px; }
+.step-content p { margin: 0; font-size: 0.95rem; color: var(--mid); }
+
+/* ── CHECKLIST ──────────────────────────────────────────────────────── */
+.checklist { list-style: none; padding: 0; max-width: 680px; margin: 16px 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  font-size: 0.95rem;
+  color: var(--mid);
+}
+.checklist li:last-child { border: none; }
+.check-box {
+  width: 20px; height: 20px;
+  border: 2px solid var(--teal);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: white;
+}
+
+/* ── SESSION HEADER ─────────────────────────────────────────────────── */
+.session-cover {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  padding: 56px 80px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.session-cover::before {
+  content: '';
+  position: absolute;
+  right: -40px; bottom: -40px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  border: 40px solid rgba(255,255,255,0.05);
+}
+.session-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.session-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+.session-subtitle {
+  color: rgba(255,255,255,0.75);
+  font-style: italic;
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+}
+.session-meta-row {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.session-meta-item { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+.session-meta-item strong { color: rgba(255,255,255,0.95); display: block; }
+
+/* ── OBJECTIVES BOX ─────────────────────────────────────────────────── */
+.objectives-box {
+  background: white;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--gold);
+  border-radius: 0 0 10px 10px;
+  padding: 24px 28px;
+  margin: 28px 0;
+  max-width: 680px;
+}
+.objectives-box h4 {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.objectives-box ul { list-style: none; padding: 0; }
+.objectives-box li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 0.95rem; color: var(--mid); padding: 5px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.objectives-box li:last-child { border: none; }
+.obj-dot { color: var(--gold); font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ── REFLECTION JOURNAL ─────────────────────────────────────────────── */
+.journal-block {
+  background: var(--gold-light);
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin: 28px 0;
+  max-width: 680px;
+}
+.journal-block h4 {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--earth);
+  margin-bottom: 12px;
+}
+.journal-lines { margin-top: 16px; }
+.journal-line {
+  height: 32px;
+  border-bottom: 1px solid rgba(200,148,42,0.3);
+  margin-bottom: 2px;
+}
+
+/* ── KEY TERM ───────────────────────────────────────────────────────── */
+.term-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+  max-width: 680px;
+}
+.term-card {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.term-word {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--teal);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.term-def { font-size: 0.9rem; color: var(--mid); line-height: 1.5; }
+
+/* ── FORMULA / SCIENCE HIGHLIGHT ────────────────────────────────────── */
+.science-box {
+  background: var(--teal-dark);
+  color: white;
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 28px 0;
+  max-width: 680px;
+}
+.science-box h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.15rem; margin-bottom: 12px; }
+.science-box p { color: rgba(255,255,255,0.82); max-width: 100%; margin-bottom: 10px; font-size: 0.95rem; }
+.science-box p:last-child { margin: 0; }
+
+/* ── MATERIALS TABLE ────────────────────────────────────────────────── */
+.mat-table { width: 100%; border-collapse: collapse; max-width: 680px; margin: 20px 0; font-size: 0.92rem; }
+.mat-table thead th { background: var(--teal-dark); color: white; padding: 10px 14px; text-align: left; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.mat-table tbody tr:nth-child(even) { background: var(--teal-light); }
+.mat-table td { padding: 9px 14px; color: var(--mid); border-bottom: 1px solid var(--rule); }
+
+/* ── PRINT LOCK ─────────────────────────────────────────────────────── */
+@media print {
+  body * { display: none !important; }
+  body::before {
+    display: block !important;
+    content: "This document is protected. Printing is not permitted.";
+    font-size: 24px;
+    text-align: center;
+    margin-top: 40%;
+    color: #333;
+    font-family: Georgia, serif;
+  }
+}
+
+/* ── PRINT UNLOCK MODE ──────────────────────────────────────────────── */
+body.print-unlocked * { display: revert !important; }
+body.print-unlocked::before { display: none !important; }
+@media print {
+  body.print-unlocked * { display: revert !important; }
+  body.print-unlocked::before { display: none !important; }
+  body.print-unlocked .toc-sidebar { display: none !important; }
+  body.print-unlocked .print-btn-wrap { display: none !important; }
+  body.print-unlocked .main { margin-left: 0 !important; }
+  body.print-unlocked .page { page-break-after: always; padding: 48px; }
+  body.print-unlocked .session-cover { page-break-after: avoid; }
+  body.print-unlocked .cover { page-break-after: always; min-height: auto; padding: 60px 48px; }
+}
+
+/* ── PRINT BUTTON ───────────────────────────────────────────────────── */
+.print-btn-wrap {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 9999;
+  display: none;
+}
+.print-btn {
+  background: var(--teal-dark);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  letter-spacing: 0.06em;
+}
+.print-btn:hover { background: var(--teal); }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .toc-sidebar { display: none; }
+  .main { margin-left: 0; }
+  .cover, .page, .session-cover { padding: 48px 28px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="toc-sidebar">
+  <div class="toc-brand">
+    <div class="toc-brand-title">Resilient Roots</div>
+    <div class="toc-brand-sub">Participant Workbook</div>
+  </div>
+  <a href="#cover" class="toc-item"><span class="toc-num">—</span> Cover</a>
+  <a href="#copyright" class="toc-item"><span class="toc-num">—</span> Copyright & IP</a>
+  <a href="#welcome" class="toc-item"><span class="toc-num">01</span> Welcome & Covenant</a>
+  <a href="#science" class="toc-item"><span class="toc-num">02</span> Why Earth Stands</a>
+  <a href="#s1" class="toc-item session"><span class="toc-num">S1</span> Earth as Ancestor</a>
+  <a href="#s2" class="toc-item session"><span class="toc-num">S2</span> Knowing Your Earth</a>
+  <a href="#s3" class="toc-item session"><span class="toc-num">S3</span> Foundation & First Course</a>
+  <a href="#s4" class="toc-item session"><span class="toc-num">S4</span> The Structural Rise</a>
+  <a href="#s5" class="toc-item session"><span class="toc-num">S5</span> Closing the Dome</a>
+  <a href="#s6" class="toc-item session"><span class="toc-num">S6</span> Certification & Dedication</a>
+  <a href="#glossary" class="toc-item"><span class="toc-num">—</span> Glossary</a>
+</nav>
+
+<div class="main">
+
+<!-- ══ COVER ══════════════════════════════════════════════════════════ -->
+<div class="cover" id="cover">
+  <div class="cover-tag">TasKiGi Creek Territory Nation State · Jamaica College of Wellness</div>
+  <div class="cover-title">Resilient<br/><em>Roots</em></div>
+  <div class="cover-subtitle">Indigenous Construction for Sustainability<br/>Participant Curriculum Workbook</div>
+  <div class="cover-rule"></div>
+  <div class="cover-meta">
+    <strong>Rev. Dr. Edonna Alexandria (Prof. Ama Maat-Kare)</strong><br/>
+    Lead Facilitator & Programme Founder<br/>
+    Matriarch, TasKiGi Creek Territory Nation State<br/>
+    Founder, Jamaica College of Wellness<br/><br/>
+    <strong>Pilot Site:</strong> St. Elizabeth Parish, Jamaica · 2026
+  </div>
+  <div class="cover-edition">Pilot Edition · 6-Session Programme · Super Adobe Earth Construction</div>
+</div>
+
+<!-- ══ WELCOME & COVENANT ════════════════════════════════════════════ -->
+
+<!-- ══ COPYRIGHT & IP NOTICE ══════════════════════════════════════════ -->
+<div class="page" id="copyright" style="background:#1a1a1a;color:white;min-height:100vh;display:flex;flex-direction:column;justify-content:center;">
+  <div style="max-width:680px;">
+
+    <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;">Sovereign Intellectual Property Notice</div>
+
+    <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:white;line-height:1.2;margin-bottom:6px;">Sovereign Rights &amp;<br/><span style="color:var(--gold);font-style:italic;">IP Declaration</span></div>
+
+    <div style="height:3px;width:80px;background:var(--gold);border-radius:2px;margin:18px 0 24px;"></div>
+
+    <!-- BARCODE -->
+    <div style="background:white;display:inline-block;padding:12px 16px;border-radius:8px;margin-bottom:24px;box-shadow:0 2px 12px rgba(0,0,0,0.4);">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDAiIGhlaWdodD0iOTIiIHZpZXdCb3g9IjAgMCAzNDAgOTYiPgogIDxyZWN0IHdpZHRoPSIzNDAiIGhlaWdodD0iOTYiIGZpbGw9IndoaXRlIiByeD0iNCIvPgogIDxyZWN0IHg9IjAuMDAiIHk9IjAiIHdpZHRoPSIyLjY0IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iNS4yNyIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIxMC41NCIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIxOC40NSIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIyOC45OSIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIzNi45MCIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSI0Mi4xNyIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSI1Mi43MSIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSI2My4yNiIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSI3MS4xNiIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSI4MS43MSIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSI4Ni45OCIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSI5NC44OCIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIxMDAuMTYiIHk9IjAiIHdpZHRoPSI1LjI3IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMTEwLjcwIiB5PSIwIiB3aWR0aD0iNS4yNyIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjEyMS4yNCIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIxMjYuNTEiIHk9IjAiIHdpZHRoPSIyLjY0IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMTM0LjQyIiB5PSIwIiB3aWR0aD0iMi42NCIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjE0Mi4zMyIgeT0iMCIgd2lkdGg9IjcuOTEiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIxNTIuODciIHk9IjAiIHdpZHRoPSI1LjI3IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMTYwLjc4IiB5PSIwIiB3aWR0aD0iNS4yNyIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjE3MS4zMiIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIxNzkuMjIiIHk9IjAiIHdpZHRoPSIyLjY0IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMTg3LjEzIiB5PSIwIiB3aWR0aD0iMi42NCIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjE5NS4wNCIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIyMDIuOTUiIHk9IjAiIHdpZHRoPSI1LjI3IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMjEwLjg1IiB5PSIwIiB3aWR0aD0iNS4yNyIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjIxOC43NiIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIyMjkuMzAiIHk9IjAiIHdpZHRoPSIyLjY0IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMjM3LjIxIiB5PSIwIiB3aWR0aD0iMi42NCIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjI0NS4xMiIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIyNTMuMDIiIHk9IjAiIHdpZHRoPSI1LjI3IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMjYwLjkzIiB5PSIwIiB3aWR0aD0iNS4yNyIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjI2OC44NCIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIyNzYuNzQiIHk9IjAiIHdpZHRoPSI1LjI3IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMjg3LjI5IiB5PSIwIiB3aWR0aD0iMi42NCIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjI5NS4xOSIgeT0iMCIgd2lkdGg9IjIuNjQiIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIzMDMuMTAiIHk9IjAiIHdpZHRoPSIyLjY0IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMzExLjAxIiB5PSIwIiB3aWR0aD0iNS4yNyIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPjxyZWN0IHg9IjMxOC45MSIgeT0iMCIgd2lkdGg9IjUuMjciIGhlaWdodD0iNzIiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIzMjYuODIiIHk9IjAiIHdpZHRoPSI1LjI3IiBoZWlnaHQ9IjcyIiBmaWxsPSIjMWExYTFhIi8+PHJlY3QgeD0iMzM0LjczIiB5PSIwIiB3aWR0aD0iMi42NCIgaGVpZ2h0PSI3MiIgZmlsbD0iIzFhMWExYSIvPgogIDx0ZXh0IHg9IjE3MC4wIiB5PSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzFhMWExYSIgbGV0dGVyLXNwYWNpbmc9IjIiPjMzMTM2MDAwMDAwPC90ZXh0Pgo8L3N2Zz4=" alt="IP Registration Barcode 33136000000" style="display:block;width:340px;max-width:100%;"/>
+      <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:#555;text-align:center;margin-top:4px;letter-spacing:0.1em;">IP REG · 33136000000 · SOVEREIGN SEAL ·  ∑=7</div>
+    </div>
+
+    <p style="color:rgba(255,255,255,0.82);max-width:100%;margin-bottom:10px;">
+      <strong style="color:white;">© 2026 TasKiGi E-Star Ecclesiastical International Special Needs Trust.</strong><br/>
+      All rights reserved worldwide under sovereign indigenous authority.
+    </p>
+
+    <p style="color:rgba(255,255,255,0.72);max-width:100%;font-size:0.9rem;margin-bottom:10px;">
+      <strong style="color:rgba(255,255,255,0.9);">Author of All Works:</strong> The 3313 Collective
+    </p>
+
+    <p style="color:rgba(255,255,255,0.72);max-width:100%;font-size:0.9rem;margin-bottom:20px;">
+      <strong style="color:rgba(255,255,255,0.9);">Administered by:</strong> TasKiGi E-Star Ecclesiastical International Special Needs Trust, under the sovereign authority of the TasKiGi Creek Territory Nation State. Published through the Jamaica College of Wellness, St. Thomas Parish, Jamaica.
+    </p>
+
+    <p style="color:rgba(255,255,255,0.65);max-width:100%;font-size:0.88rem;margin-bottom:20px;">
+      This curriculum workbook — including all text, diagrams, step-by-step instruction sequences, session designs, the Sovereign Watershed model, and the TCTNS Barbed Wire Velcro methodology as presented herein — is the sovereign intellectual property of the TasKiGi E-Star Ecclesiastical International Special Needs Trust and The 3313 Collective. It is protected under applicable sovereign indigenous rights, international copyright law, and trust law.
+    </p>
+
+    <!-- PERMITTED USE -->
+    <div style="background:rgba(26,107,90,0.25);border:1px solid rgba(26,107,90,0.5);border-radius:10px;padding:22px 24px;margin-bottom:20px;">
+      <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:#6ee7c7;margin-bottom:12px;">✓ Permitted Use</div>
+      <ul style="list-style:none;padding:0;">
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">Digital viewing on personal devices for educational reference</li>
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">Personal handwritten notes and annotations within your copy</li>
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">Sharing the website link so others may view the digital edition</li>
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;">Use of scholarship copies awarded directly by Rev. Dr. Edonna Alexandria</li>
+      </ul>
+    </div>
+
+    <!-- PROHIBITED -->
+    <div style="background:rgba(180,30,30,0.2);border:1px solid rgba(180,30,30,0.4);border-radius:10px;padding:22px 24px;margin-bottom:20px;">
+      <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:#ff9999;margin-bottom:12px;">✗ Strictly Prohibited</div>
+      <ul style="list-style:none;padding:0;">
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">Printing, photocopying, or reproducing any portion without written authorisation</li>
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">Distributing printed or digital copies to third parties without permission</li>
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">Teaching, reselling, or commercialising this curriculum or any derivative thereof</li>
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">Removing, obscuring, or altering this copyright notice</li>
+        <li style="color:rgba(255,255,255,0.78);font-size:0.9rem;padding:5px 0;">Claiming authorship or origination of any element of this curriculum</li>
+      </ul>
+    </div>
+
+    <!-- FEE SCHEDULE FOR VIOLATIONS -->
+    <div style="background:rgba(200,148,42,0.12);border:1.5px solid rgba(200,148,42,0.5);border-radius:10px;padding:22px 24px;margin-bottom:24px;">
+      <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">⚠ Schedule of Fees for Copyright Violation</div>
+      <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-bottom:14px;">Any unauthorised reproduction, distribution, or commercial use of this work constitutes copyright infringement and is subject to the following sovereign remedy schedule, enforceable under applicable law:</p>
+
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <thead>
+          <tr>
+            <th style="background:rgba(200,148,42,0.25);color:var(--gold);padding:9px 12px;text-align:left;font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;">Violation</th>
+            <th style="background:rgba(200,148,42,0.25);color:var(--gold);padding:9px 12px;text-align:left;font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;">Fee (USD)</th>
+            <th style="background:rgba(200,148,42,0.25);color:var(--gold);padding:9px 12px;text-align:left;font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;">Fee (JMD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.78);">Unauthorised printing of 1–10 copies</td>
+            <td style="padding:9px 12px;color:white;font-weight:600;">$500 per copy</td>
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.65);">~JMD 78,250 per copy</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03);">
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.78);">Unauthorised printing of 11–50 copies</td>
+            <td style="padding:9px 12px;color:white;font-weight:600;">$750 per copy</td>
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.65);">~JMD 117,375 per copy</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.78);">Unauthorised distribution (digital or print)</td>
+            <td style="padding:9px 12px;color:white;font-weight:600;">$1,000 per instance</td>
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.65);">~JMD 156,500 per instance</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03);">
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.78);">Commercial teaching using this curriculum without licence</td>
+            <td style="padding:9px 12px;color:white;font-weight:600;">$5,000 + royalty</td>
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.65);">~JMD 782,500 + royalty</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.78);">Claiming authorship / plagiarism of curriculum</td>
+            <td style="padding:9px 12px;color:white;font-weight:600;">$10,000 minimum</td>
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.65);">~JMD 1,565,000 minimum</td>
+          </tr>
+          <tr style="background:rgba(200,148,42,0.1);">
+            <td style="padding:9px 12px;color:rgba(255,255,255,0.78);">All violations — additional sovereign remedy</td>
+            <td colspan="2" style="padding:9px 12px;color:var(--gold);font-size:0.85rem;">Legal action under TCTNS sovereign authority + applicable copyright law. All fees are per occurrence and cumulative.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HOW TO OBTAIN A LEGITIMATE COPY -->
+    <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;">
+      <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:10px;">To Obtain a Legitimate Printed Copy or Scholarship</div>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;margin:0;">Printed copies are available for purchase directly through the Jamaica College of Wellness. Scholarship copies are awarded at the sole discretion of Rev. Dr. Edonna Alexandria to qualifying community participants. Contact: <strong style="color:white;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bdc9dcced6d4dad4decfd8d8d6fdcdcfd2c9d2d393d0d8">[email&#160;protected]</a></strong></p>
+    </div>
+
+  </div>
+</div>
+
+<div class="page" id="welcome">
+  <div class="page-num">Introduction</div>
+  <div class="section-tag">To Every Builder Who Opens This Book</div>
+  <h1 class="chapter">Welcome,<br/><em>Earth-Architect</em></h1>
+  <hr class="rule"/>
+
+  <p>You are holding more than a workbook. You are holding a covenant — a commitment between you, this community, this land, and every generation that will shelter under the structure we build together.</p>
+
+  <p>The knowledge in these pages is not new. It is ancient. Indigenous peoples across every continent have known for thousands of years that the earth beneath our feet is not just ground to stand on — it is material, medicine, and memory. The walls of this dome will be made from the same soil that your ancestors walked on.</p>
+
+  <p>What is new is the moment. Hurricane Melissa took structures from this community. We are here to answer that — not with imported materials and outside contractors, but with our own hands, our own earth, and a method that wind cannot defeat.</p>
+
+  <div class="callout gold">
+    <div class="callout-label">The Covenant</div>
+    <p>By participating in this programme, you commit to: show up for every session, work with your hands and your whole self, share what you learn with your community, and carry the title of Sovereign Earth-Architect with honour.</p>
+  </div>
+
+  <h2 class="section-head">How to Use This Workbook</h2>
+  <p>This workbook is yours to write in, mark up, and carry to the build site. Each session has:</p>
+  <ul class="checklist">
+    <li><div class="check-box"></div>Learning objectives — what you will know and be able to do by the end</li>
+    <li><div class="check-box"></div>Core knowledge — the theory behind the practice, explained plainly</li>
+    <li><div class="check-box"></div>Step-by-step skill guides — exactly what to do with your hands</li>
+    <li><div class="check-box"></div>Materials checklist — what to bring and what will be provided</li>
+    <li><div class="check-box"></div>Reflection prompts — space to record what you learned and felt</li>
+  </ul>
+
+  <p>Bring this book to every session. The notes you take here are part of your Sovereign Earth-Architect portfolio.</p>
+
+  <div class="journal-block">
+    <h4>✍️ Before We Begin — Reflection</h4>
+    <p style="font-size:0.9rem;color:var(--mid);margin-bottom:8px;">Write your name. Write why you are here. Write what you hope to build — not just in earth, but in yourself.</p>
+    <div class="journal-lines">
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCIENCE FOUNDATION ════════════════════════════════════════════ -->
+<div class="page page-alt" id="science">
+  <div class="page-num">Foundation Science</div>
+  <div class="section-tag">Before You Pick Up a Shovel</div>
+  <h1 class="chapter">Why Earth<br/><em>Stands</em></h1>
+  <hr class="rule"/>
+  <p>This section is the only place in this workbook where we slow down before touching the earth. Understanding <em>why</em> this structure resists hurricanes and earthquakes will make you a better builder. You will make better decisions on the build site when you understand the forces at work.</p>
+
+  <h2 class="section-head">The Three Forces Every Building Faces</h2>
+
+  <div class="term-grid" style="max-width:100%;">
+    <div class="term-card">
+      <div class="term-word">Compression</div>
+      <div class="term-def">The force that pushes DOWN — the weight of the structure, the weight of the roof, gravity itself. Earth bags under compression become stronger, not weaker. The weight of each course above compacts the courses below.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-word">Tension</div>
+      <div class="term-def">The force that pulls APART — wind trying to peel a roof off, an earthquake shaking walls sideways. This is where most conventional buildings fail. Concrete block has almost no tensile strength — it cracks and shatters.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-word">Shear</div>
+      <div class="term-def">The force that slides one layer AGAINST another — the ground moving sideways in a quake while the wall tries to stay still. Without a way to link courses together, shear tears buildings apart.</div>
+    </div>
+  </div>
+
+  <h2 class="section-head">The Catenary Arch — Nature's Answer</h2>
+  <p>Hold a heavy chain loosely between two hands. Let it hang. The curve it makes is called a <strong>catenary curve</strong> — and it is the strongest possible arch shape in nature. Now flip it upside down. That is the shape of our dome.</p>
+
+  <div class="diagram-wrap">
+    <div class="diagram-title">Figure 1 — The Catenary Arch: How Wind Flows Around, Not Against</div>
+    <svg class="arch-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground -->
+      <line x1="20" y1="180" x2="380" y2="180" stroke="#D4C5A9" stroke-width="2"/>
+      <!-- Dome shape -->
+      <path d="M 60 180 Q 200 20 340 180" fill="none" stroke="#1A6B5A" stroke-width="4"/>
+      <!-- Wind arrows hitting and flowing around -->
+      <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#C8942A"/></marker></defs>
+      <!-- Wind coming from left -->
+      <line x1="10" y1="100" x2="55" y2="100" stroke="#C8942A" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="10" y1="130" x2="55" y2="130" stroke="#C8942A" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="10" y1="70" x2="55" y2="70" stroke="#C8942A" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- Wind flowing around top -->
+      <path d="M 60 100 Q 120 40 200 18 Q 280 40 340 100" fill="none" stroke="#C8942A" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+      <!-- Wind flowing around bottom -->
+      <path d="M 60 150 Q 90 170 120 175" fill="none" stroke="#C8942A" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- Labels -->
+      <text x="12" y="60" font-family="monospace" font-size="10" fill="#C8942A">WIND</text>
+      <text x="165" y="14" font-family="monospace" font-size="9" fill="#1A6B5A">flows over</text>
+      <text x="155" y="165" font-family="Georgia" font-size="11" fill="#0e4436">catenary dome</text>
+      <!-- Compression arrows -->
+      <line x1="200" y1="30" x2="200" y2="60" stroke="#1A6B5A" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="208" y="50" font-family="monospace" font-size="8" fill="#1A6B5A">compression</text>
+    </svg>
+  </div>
+
+  <p>When wind hits a flat wall, all that force slams directly against the surface. When wind hits a catenary dome, it is <strong>redirected around the curve</strong> — like water flowing around a stone. The dome shape converts wind pressure into compression, which earth handles beautifully.</p>
+
+  <div class="science-box">
+    <h3>Why This Dome Has Survived 165+ MPH Winds</h3>
+    <p>The monolithic dome — walls and roof as one continuous unit — eliminates the weakest point in any conventional building: the joint where wall meets roof. That joint is where roofs fail in hurricanes. In our dome, there is no joint. Wall becomes roof becomes wall in one unbroken arc.</p>
+    <p>Super Adobe domes have survived Category 5 hurricane equivalents and a 7.6 magnitude earthquake in Nepal. The city of Hesperia, California tested Super Adobe structures and found they withstood twice the force required to crush a conventional pitched-roof house.</p>
+  </div>
+
+  <h2 class="section-head">Tensile Strength — The Barbed Wire Velcro</h2>
+  <p>Earth under compression is strong. Earth under tension is weak — it cracks and crumbles. This is the central challenge of earth construction, and the TCTNS Barbed Wire Velcro technique is its solution.</p>
+
+  <p>Between every single course of earth bags, we lay a strand of galvanized barbed wire. The barbs grip the bags above and below — like two pieces of velcro pressed together. When an earthquake shakes the structure sideways, the barbed wire holds each course to the next. The wall flexes rather than shattering.</p>
+
+  <div class="callout">
+    <div class="callout-label">The Velcro Principle</div>
+    <p>A single earth bag has almost no tensile strength. Twenty courses of earth bags linked by barbed wire have enormous tensile strength — because the tension is distributed across the entire height of the wall, not concentrated at any single point. No single point can fail catastrophically.</p>
+  </div>
+
+  <h2 class="section-head">Thermal Mass — The 20-Inch Wall</h2>
+  <p>Our walls are 20 inches thick. This is not just for structural strength — it is for health. In Jamaica's tropical heat, a 20-inch earthen wall acts as a <strong>thermal battery</strong>. It absorbs heat slowly during the day and releases it slowly at night, maintaining an interior temperature <strong>5–10°C cooler than the outside air</strong>.</p>
+  <p>For a school or community building, this is not a comfort issue — it is a public health issue. Heat exhaustion impairs learning and productivity. Our walls are medicine.</p>
+
+  <div class="journal-block">
+    <h4>✍️ Science Reflection</h4>
+    <p style="font-size:0.9rem;color:var(--mid);margin-bottom:8px;">In your own words: what is the difference between compression and tension? Why does the dome shape matter?</p>
+    <div class="journal-lines">
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+      <div class="journal-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SESSION 1 ══════════════════════════════════════════════════════ -->
+<div class="session-cover" id="s1">
+  <div class="session-tag">Session 1 · Half-Day · 4 Hours</div>
+  <div class="session-title">Earth as Ancestor</div>
+  <div class="session-subtitle">Indigenous Building Philosophy, Land Reading & Community Covenant</div>
+  <div class="session-meta-row">
+    <div class="session-meta-item"><strong>Fee</strong>JMD 3,500</div>
+    <div class="session-meta-item"><strong>Type</strong>Classroom + Field Walk</div>
+    <div class="session-meta-item"><strong>Bring</strong>This workbook, pen, water</div>
+  </div>
+</div>
+
+<div class="page" id="s1-content">
+  <div class="objectives-box">
+    <h4>By the End of This Session You Will:</h4>
+    <ul>
+      <li><span class="obj-dot">◆</span>Understand the indigenous and spiritual roots of earth-shelter construction</li>
+      <li><span class="obj-dot">◆</span>Have signed the Community Covenant and introduced yourself to your cohort</li>
+      <li><span class="obj-dot">◆</span>Know the basic principles of the Catenary Arch and why it matters</li>
+      <li><span class="obj-dot">◆</span>Have walked the build site and begun to read the land</li>
+    </ul>
+  </div>
+
+  <h2 class="section-head">The Ancestors Who Built in Earth</h2>
+  <p>Before concrete block. Before imported timber. Before corrugated tin. There were domes. Across West Africa, the Middle East, Central America, the American Southwest, and the Caribbean — indigenous peoples built with earth. They did not build with earth because they had no better option. They built with earth because earth is superior.</p>
+  <p>The TasKiGi Creek people understood this. The Maroons of Jamaica's Blue Mountains understood this — their hidden settlements were constructed to endure, to resist, to survive. We are not learning something new today. We are remembering something ancient.</p>
+
+  <div class="callout earth">
+    <div class="callout-label">Sovereign Building Principle</div>
+    <p>A structure built from the earth of this land, by the hands of this community, belongs to this community — legally, spiritually, and permanently. No bank holds the mortgage on a dome made of soil. No company controls the supply chain for earth.</p>
+  </div>
+
+  <h2 class="section-head">Reading the Land — Field Exercise</h2>
+  <p>Before any build begins, a sovereign builder reads the land. On our site walk today you will observe and record the following:</p>
+
+  <ol class="steps">
+    <li class="step"><div class="step-num">1</div><div class="step-content"><h4>Solar Orientation</h4><p>Which direction does the site face? Where does the sun rise and set relative to the build location? This determines door placement and natural light.</p></div></li>
+    <li class="step"><div class="step-num">2</div><div class="step-content"><h4>Drainage & Water Flow</h4><p>After rain, where does water collect and where does it run? Our dome must sit above the waterline. Our cistern must be positioned to receive runoff.</p></div></li>
+    <li class="step"><div class="step-num">3</div><div class="step-content"><h4>Soil Character</h4><p>Pick up a handful of earth. Is it sandy, clayey, or gritty? Does it hold shape when squeezed? We will test this formally in Session 2, but begin your observation now.</p></div></li>
+    <li class="step"><div class="step-num">4</div><div class="step-content"><h4>Wind Direction</h4><p>Note the prevailing wind direction. Our dome entrance should not face directly into the prevailing wind. Record what you observe.</p></div></li>
+  </ol>
+
+  <div class="journal-block">
+    <h4>✍️ Site Walk Notes</h4>
+    <p style="font-size:0.9rem;color:var(--mid);margin-bottom:8px;">Record your observations from the land walk. What did you notice? What surprised you?</p>
+    <div class="journal-lines">
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SESSION 2 ══════════════════════════════════════════════════════ -->
+<div class="session-cover" id="s2" style="background:linear-gradient(135deg,#3d2000,var(--earth));">
+  <div class="session-tag">Session 2 · Half-Day · 4 Hours</div>
+  <div class="session-title">Knowing Your Earth</div>
+  <div class="session-subtitle">Soil Science, Marl/Clay Ratios & the Sovereign Watershed Vision</div>
+  <div class="session-meta-row">
+    <div class="session-meta-item"><strong>Fee</strong>JMD 3,500</div>
+    <div class="session-meta-item"><strong>Type</strong>Lab + Field + Design</div>
+    <div class="session-meta-item"><strong>Bring</strong>Workbook, pen, old clothes</div>
+  </div>
+</div>
+
+<div class="page page-earth" id="s2-content">
+  <div class="objectives-box">
+    <h4>By the End of This Session You Will:</h4>
+    <ul>
+      <li><span class="obj-dot">◆</span>Have performed a soil jar test and classified the local soil</li>
+      <li><span class="obj-dot">◆</span>Understand what marl/clay ratio is needed for Super Adobe bag fill</li>
+      <li><span class="obj-dot">◆</span>Have sketched a watershed and cistern layout for the build</li>
+      <li><span class="obj-dot">◆</span>Understand how bio-char and sand filtration produces potable water</li>
+    </ul>
+  </div>
+
+  <h2 class="section-head">The Soil Jar Test — Step by Step</h2>
+  <p>Not all earth is equal for building. We need soil with enough clay to bind, enough sand or grit to add strength, and enough stability to compact under a tamper. This test takes 24 hours but the setup takes 5 minutes.</p>
+
+  <ol class="steps">
+    <li class="step"><div class="step-num">1</div><div class="step-content"><h4>Collect Your Sample</h4><p>Take soil from the actual build site — dig down at least 6 inches to get subsoil, not topsoil. Fill your jar about one-third full.</p></div></li>
+    <li class="step"><div class="step-num">2</div><div class="step-content"><h4>Add Water & Shake</h4><p>Fill the jar with water to within 2 inches of the top. Add a teaspoon of table salt (helps separation). Shake vigorously for 2 minutes. Set down and do not touch.</p></div></li>
+    <li class="step"><div class="step-num">3</div><div class="step-content"><h4>Read the Layers — 24 Hours Later</h4><p>Gravel settles in 1 minute. Sand settles in 1 hour. Silt settles in several hours. Clay takes 24 hours or more — it will be the top layer, and may stay cloudy.</p></div></li>
+    <li class="step"><div class="step-num">4</div><div class="step-content"><h4>Calculate Your Ratio</h4><p>Measure the total height of settled material and the height of each layer. We want: 30–50% clay, 30–50% sand/silt, less than 20% gravel. If clay is too low, the bags won't bind. If too high, they crack when drying.</p></div></li>
+  </ol>
+
+  <div class="callout">
+    <div class="callout-label">Jamaican Marl Soils</div>
+    <p>Many parts of Jamaica have marl-based soils — a mix of calcium carbonate, clay, and fine rock. Marl is excellent for Super Adobe when mixed correctly. St. Elizabeth in particular has varied soil profiles — we will test what is actually on the build site, not what a textbook says should be there.</p>
+  </div>
+
+  <h2 class="section-head">The Sovereign Watershed — Design Principles</h2>
+  <p>Every Resilient Roots dome is built as a <strong>Sovereign Watershed</strong>. The dome exterior is not just shelter — it is a rain-collection surface. Here is how the system works:</p>
+
+  <ol class="steps">
+    <li class="step"><div class="step-num">1</div><div class="step-content"><h4>Collection Surface</h4><p>The plastered dome exterior funnels rainfall toward the base of the structure. We position collection gutters at the base perimeter.</p></div></li>
+    <li class="step"><div class="step-num">2</div><div class="step-content"><h4>First Flush Diverter</h4><p>The first rain after a dry period washes dust and debris off the dome. A simple pipe diverter discards this first flush before directing clean water to the cistern.</p></div></li>
+    <li class="step"><div class="step-num">3</div><div class="step-content"><h4>Subterranean Super Adobe Cistern</h4><p>A 20,000-litre cistern, built using the same Super Adobe bag method, is buried adjacent to the dome. It stays cool underground, reducing algae growth.</p></div></li>
+    <li class="step"><div class="step-num">4</div><div class="step-content"><h4>Bio-Char & Sand Filtration</h4><p>Water passes through layers of bio-char (activated charcoal from burned coconut shells or wood) and clean sand before use. This removes bacteria, odour, and particulates.</p></div></li>
+  </ol>
+
+  <div class="journal-block">
+    <h4>✍️ Watershed Sketch</h4>
+    <p style="font-size:0.9rem;color:var(--mid);margin-bottom:8px;">Sketch your dome and cistern layout below. Mark the direction of water flow, gutter placement, and cistern inlet.</p>
+    <div style="height:160px;border:1px dashed rgba(200,148,42,0.4);border-radius:8px;margin-top:8px;background:rgba(255,255,255,0.5);"></div>
+  </div>
+</div>
+
+<!-- ══ SESSION 3 ══════════════════════════════════════════════════════ -->
+<div class="session-cover" id="s3">
+  <div class="session-tag">Session 3 · Full Day · 7 Hours</div>
+  <div class="session-title">Foundation & the First Course</div>
+  <div class="session-subtitle">Trenching, Rubble Fill & the Barbed Wire Velcro Technique</div>
+  <div class="session-meta-row">
+    <div class="session-meta-item"><strong>Fee</strong>JMD 3,500</div>
+    <div class="session-meta-item"><strong>Type</strong>Hands-on Build Day</div>
+    <div class="session-meta-item"><strong>Bring</strong>Work clothes, boots, gloves, water, lunch</div>
+  </div>
+</div>
+
+<div class="page" id="s3-content">
+  <div class="objectives-box">
+    <h4>By the End of This Session You Will:</h4>
+    <ul>
+      <li><span class="obj-dot">◆</span>Have excavated and prepared the trench foundation on the build site</li>
+      <li><span class="obj-dot">◆</span>Have laid and tamped the first full course of Super Adobe bags</li>
+      <li><span class="obj-dot">◆</span>Know how to apply the Barbed Wire Velcro between courses</li>
+      <li><span class="obj-dot">◆</span>Understand why each step matters structurally</li>
+    </ul>
+  </div>
+
+  <h2 class="section-head">The Foundation — Your Most Important Work</h2>
+  <p>A dome is only as strong as what it stands on. Our foundation trench must be dug below the unstable topsoil layer into firm subsoil. This is not just tradition — it is physics. Differential settlement (when one side of the foundation sinks more than the other) is the most common cause of structural failure in earth buildings.</p>
+
+  <div class="science-box">
+    <h3>Why We Go Below Topsoil</h3>
+    <p>Topsoil is alive — full of roots, organisms, and organic matter that decompose over time. A foundation built on topsoil will shift and settle unevenly as that organic matter breaks down. Subsoil — the harder, denser layer below — is stable because it has already finished settling over hundreds of years.</p>
+    <p>We dig until we hit subsoil. In Jamaica this is typically 12–18 inches below surface. You will know you are there when the colour changes and the earth becomes noticeably harder to excavate.</p>
+  </div>
+
+  <h2 class="section-head">Trenching — Step by Step</h2>
+  <ol class="steps">
+    <li class="step"><div class="step-num">1</div><div class="step-content"><h4>Mark the Circle</h4><p>Drive a centre stake at the exact centre of your dome footprint. Attach a string equal to your dome's radius. Walk the full circle, marking the trench perimeter with lime powder or stakes every 18 inches.</p></div></li>
+    <li class="step"><div class="step-num">2</div><div class="step-content"><h4>Dig the Trench</h4><p>Excavate 18 inches wide and 12–18 inches deep along the full circle. Remove all topsoil and organic material. The trench bottom must be level — check with a spirit level across multiple points.</p></div></li>
+    <li class="step"><div class="step-num">3</div><div class="step-content"><h4>Rubble Fill</h4><p>Fill the bottom 6 inches of the trench with clean rubble — broken rock, gravel, or coarse aggregate. This provides drainage and prevents capillary moisture from wicking up into the bags.</p></div></li>
+    <li class="step"><div class="step-num">4</div><div class="step-content"><h4>Compact the Base</h4><p>Tamp the rubble firmly. Place a flat board across and jump on it. The rubble should not shift. This is your structural base.</p></div></li>
+  </ol>
+
+  <h2 class="section-head">Filling & Laying the First Course</h2>
+  <ol class="steps">
+    <li class="step"><div class="step-num">1</div><div class="step-content"><h4>Set Up the Bag-Filling Frame</h4><p>Open the bag-filling frame and position it beside the trench. One person holds the bag open inside the frame while another shovels moistened earth in. The earth should be damp enough to clump in your fist, not dripping.</p></div></li>
+    <li class="step"><div class="step-num">2</div><div class="step-content"><h4>Fill to Two-Thirds</h4><p>Never fill a bag completely. Two-thirds full allows the bag to flatten and spread under tamping pressure, creating a wider, more stable course. A full bag rounds up and is unstable.</p></div></li>
+    <li class="step"><div class="step-num">3</div><div class="step-content"><h4>Lay and Align</h4><p>Lower the filled bag into the trench with the fold facing inward. Use the dome compass string to check alignment — the outer edge of the bag must follow the circle. Adjust before tamping.</p></div></li>
+    <li class="step"><div class="step-num">4</div><div class="step-content"><h4>Tamp</h4><p>Use the heavy tamping ram with both hands. Strike firmly and evenly across the entire surface of the bag — 8–10 strikes per bag. You are compressing the earth inside to maximum density. The bag should flatten visibly. This is the most physically demanding part of the build. Rotate tampers with your team.</p></div></li>
+  </ol>
+
+  <h2 class="section-head">The Barbed Wire Velcro</h2>
+  <div class="callout">
+    <div class="callout-label">Critical Step — Never Skip This</div>
+    <p>After every single course is laid and tamped, barbed wire must be placed before the next course begins. This is non-negotiable. A dome built without barbed wire between courses will fail under lateral seismic load even if it is perfectly shaped.</p>
+  </div>
+  <ol class="steps">
+    <li class="step"><div class="step-num">1</div><div class="step-content"><h4>Load the Dispenser</h4><p>Thread the barbed wire spool onto the barbed wire dispenser. Wear heavy gloves — barbed wire is unforgiving of careless hands.</p></div></li>
+    <li class="step"><div class="step-num">2</div><div class="step-content"><h4>Walk the Course</h4><p>One person walks the perimeter unrolling wire directly onto the top of the completed, tamped course. Keep the wire taut and centred on the bag surface. Two strands of wire — one near each edge of the bag.</p></div></li>
+    <li class="step"><div class="step-num">3</div><div class="step-content"><h4>Overlap at Joints</h4><p>Where the wire ends meet, overlap by at least 12 inches and twist together. No gap in the tensile ring.</p></div></li>
+  </ol>
+
+  <div class="journal-block">
+    <h4>✍️ Build Day 1 — End of Day Reflection</h4>
+    <p style="font-size:0.9rem;color:var(--mid);margin-bottom:8px;">What did your body learn today that your mind could not have taught it? What surprised you about working with earth?</p>
+    <div class="journal-lines">
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SESSION 4 ══════════════════════════════════════════════════════ -->
+<div class="session-cover" id="s4" style="background:linear-gradient(135deg,#0e4436,#2a6b50);">
+  <div class="session-tag">Session 4 · Full Day · 7 Hours</div>
+  <div class="session-title">The Structural Rise</div>
+  <div class="session-subtitle">Arched Door & Window Forms, Seismic Reinforcement & Courses 2–5</div>
+  <div class="session-meta-row">
+    <div class="session-meta-item"><strong>Fee</strong>JMD 3,500</div>
+    <div class="session-meta-item"><strong>Type</strong>Hands-on Build Day</div>
+    <div class="session-meta-item"><strong>Bring</strong>Work clothes, boots, gloves, water, lunch</div>
+  </div>
+</div>
+
+<div class="page page-alt" id="s4-content">
+  <div class="objectives-box">
+    <h4>By the End of This Session You Will:</h4>
+    <ul>
+      <li><span class="obj-dot">◆</span>Have built and installed the arch forms for door and window openings</li>
+      <li><span class="obj-dot">◆</span>Have laid and reinforced courses 2 through 5</li>
+      <li><span class="obj-dot">◆</span>Understand how the dome compass keeps each course on the correct inward arc</li>
+      <li><span class="obj-dot">◆</span>Know how to check plumb and circle at every course</li>
+    </ul>
+  </div>
+
+  <h2 class="section-head">Understanding the Corbel — Why the Dome Rises Inward</h2>
+  <p>Unlike a straight wall, a Super Adobe dome does not rise vertically. Each course is placed slightly <em>inward</em> from the course below — this is called <strong>corbelling</strong>. The cumulative inward lean of each course is what closes the dome into a complete arch at the crown.</p>
+  <p>This is controlled entirely by the <strong>dome compass</strong> — the steel centre-pin and radius arm that tells you exactly where each course should sit. Never lay a course without checking the compass. A single course too far out or too far in will cascade into an uncloseable dome.</p>
+
+  <div class="science-box">
+    <h3>The Fixed Compass & The Height Compass</h3>
+    <p><strong>The Fixed Compass:</strong> anchored to the centre stake, it swings around the full circle and tells you the outer radius of each course. Every bag must be inside this line.</p>
+    <p><strong>The Height Compass:</strong> a second measurement from the centre point upward, it tells you the inward offset for each successive course as the dome rises. As the dome gets taller, each course steps inward more steeply — this is what creates the catenary curve.</p>
+    <p>These two compasses working together are what separate a dome that closes cleanly from one that collapses inward before the crown.</p>
+  </div>
+
+  <h2 class="section-head">Building the Arch Forms — Door & Windows</h2>
+  <p>Doors and windows in a Super Adobe dome cannot be cut after building — they must be formed during construction. We build timber arch form jigs that hold the catenary arch shape of the opening while the surrounding bags cure and lock into position.</p>
+
+  <ol class="steps">
+    <li class="step"><div class="step-num">1</div><div class="step-content"><h4>Mark the Opening Location</h4><p>Using your site observations from Session 1 (solar orientation, wind direction), mark exactly where the door opening will fall on the first course. Door openings should not face prevailing wind.</p></div></li>
+    <li class="step"><div class="step-num">2</div><div class="step-content"><h4>Set the Arch Form Jig</h4><p>Position the pre-fabricated arch form jig in the gap. It must be plumb — perfectly vertical. Check with a level on both sides. Pack earth around the base to hold it steady.</p></div></li>
+    <li class="step"><div class="step-num">3</div><div class="step-content"><h4>Build Bags Around the Form</h4><p>Lay bags on both sides of the arch form simultaneously — keeping courses level across the opening. Cut bags to fit tightly against the form sides. The arch form bears the load of the bags above until they cure and become self-supporting.</p></div></li>
+    <li class="step"><div class="step-num">4</div><div class="step-content"><h4>Do Not Remove Forms Early</h4><p>Arch forms remain in place until at least 3 courses above the opening are complete and have dried for 48 hours. Removing them too early is the most common cause of opening collapse.</p></div></li>
+  </ol>
+
+  <div class="journal-block">
+    <h4>✍️ Mid-Build Reflection</h4>
+    <p style="font-size:0.9rem;color:var(--mid);margin-bottom:8px;">The dome is rising. What does it feel like to see the structure growing from the earth? What does sovereignty feel like in your hands?</p>
+    <div class="journal-lines">
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SESSION 5 ══════════════════════════════════════════════════════ -->
+<div class="session-cover" id="s5" style="background:linear-gradient(135deg,#1a3a5c,#1A6B5A);">
+  <div class="session-tag">Session 5 · Full Day · 7 Hours</div>
+  <div class="session-title">Closing the Dome</div>
+  <div class="session-subtitle">The Crown Course, Dome Completion & Watershed Plumbing</div>
+  <div class="session-meta-row">
+    <div class="session-meta-item"><strong>Fee</strong>JMD 3,500</div>
+    <div class="session-meta-item"><strong>Type</strong>Hands-on Build Day</div>
+    <div class="session-meta-item"><strong>Bring</strong>Work clothes, boots, gloves, water, lunch. Bring something to celebrate with.</div>
+  </div>
+</div>
+
+<div class="page" id="s5-content">
+  <div class="objectives-box">
+    <h4>By the End of This Session You Will:</h4>
+    <ul>
+      <li><span class="obj-dot">◆</span>Have closed the dome crown — the most critical single moment of the build</li>
+      <li><span class="obj-dot">◆</span>Have installed the rainwater catchment gutters around the dome base</li>
+      <li><span class="obj-dot">◆</span>Have trenched and set the cistern connection pipe</li>
+      <li><span class="obj-dot">◆</span>Have applied the first scratch coat of earth-lime plaster</li>
+    </ul>
+  </div>
+
+  <h2 class="section-head">Closing the Crown — Precision Work</h2>
+  <p>The final courses of a Super Adobe dome are the most technically demanding. As the opening at the top gets smaller, the bags must be cut shorter and shaped more carefully. The final course — the crown — is the keystone of the arch. Once it is in place and the plaster cures, the structure becomes a single monolithic unit.</p>
+
+  <div class="callout gold">
+    <div class="callout-label">The Crown Moment</div>
+    <p>When the last bag is tamped into the crown and the dome is closed, put your hand on the wall. Feel it. This structure will stand long after every person in this circle has returned to the earth. You built this.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="step"><div class="step-num">1</div><div class="step-content"><h4>Measure the Final Opening</h4><p>Before beginning the closing courses, measure the diameter of the remaining opening. Calculate how many courses remain based on your height compass readings. Do not guess — every course must be planned before it is laid.</p></div></li>
+    <li class="step"><div class="step-num">2</div><div class="step-content"><h4>Cut Bags to Size</h4><p>The final 3–4 courses require bags cut shorter than standard. Cut cleanly with heavy scissors and fold the open end under before filling. A frayed end inside the dome will degrade faster.</p></div></li>
+    <li class="step"><div class="step-num">3</div><div class="step-content"><h4>The Last Bag</h4><p>The final bag is typically filled with a drier, firmer earth mix. It must fill the remaining opening precisely — too small and there is a gap; too large and it cannot be compressed into place. Measure twice. Tamp gently but completely.</p></div></li>
+  </ol>
+
+  <h2 class="section-head">The Scratch Coat Plaster</h2>
+  <p>The scratch coat is the first layer of plaster applied to the raw bag surface. It is called a "scratch coat" because its surface is scratched with a comb or wire while still wet — creating a rough texture that the final finish coat will bond to.</p>
+  <p>Our plaster mix: <strong>3 parts local earth · 1 part lime · 1 part sand · water to consistency of thick yogurt</strong>. Work in sections, pressing firmly into every gap between bags. This coat protects the polypropylene bags from UV degradation and begins the waterproofing process.</p>
+
+  <div class="journal-block">
+    <h4>✍️ The Dome Stands — Reflection</h4>
+    <p style="font-size:0.9rem;color:var(--mid);margin-bottom:8px;">The crown is closed. Write the first thing you felt. Write the name of one person who will benefit from this structure. Write what you will tell your children about this day.</p>
+    <div class="journal-lines">
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SESSION 6 ══════════════════════════════════════════════════════ -->
+<div class="session-cover" id="s6" style="background:linear-gradient(135deg,#5c2e00,#C8942A,#1A6B5A);">
+  <div class="session-tag">Session 6 · Half-Day + Ceremony · 5 Hours</div>
+  <div class="session-title">Finishing, Certification<br/>& Dedication</div>
+  <div class="session-subtitle">Final Plaster, Sovereign Earth-Architect Certification & Community Dedication</div>
+  <div class="session-meta-row">
+    <div class="session-meta-item"><strong>Fee</strong>JMD 3,500</div>
+    <div class="session-meta-item"><strong>Type</strong>Finishing + Ceremony</div>
+    <div class="session-meta-item"><strong>Bring</strong>Your best self. Your family if you wish.</div>
+  </div>
+</div>
+
+<div class="page page-earth" id="s6-content">
+  <div class="objectives-box">
+    <h4>By the End of This Session You Will:</h4>
+    <ul>
+      <li><span class="obj-dot">◆</span>Have applied the final lime-wash finish to the completed dome</li>
+      <li><span class="obj-dot">◆</span>Have presented your learning to the cohort</li>
+      <li><span class="obj-dot">◆</span>Have received the Sovereign Earth-Architect Certificate</li>
+      <li><span class="obj-dot">◆</span>Have participated in the formal dedication of the structure to the community</li>
+    </ul>
+  </div>
+
+  <h2 class="section-head">The Lime Wash Finish</h2>
+  <p>Lime wash is one of the oldest finishing materials in the world — used on buildings across West Africa, the Mediterranean, and the Caribbean for centuries. It is anti-microbial, breathable, and reflective. On our dome, it serves three purposes: waterproofing, UV protection, and beauty.</p>
+  <p>Mix: <strong>hydrated lime in water to a thin, milky consistency</strong>. Apply in 3–4 thin coats with a wide brush, allowing each coat to dry before the next. The final dome should be brilliant white — visible from a distance, a beacon of what this community built.</p>
+
+  <h2 class="section-head">The Sovereign Earth-Architect Certificate</h2>
+  <p>This certificate is issued jointly by the <strong>TasKiGi Creek Territory Nation State</strong> and the <strong>Jamaica College of Wellness</strong>. It recognises that you have:</p>
+  <ul class="checklist">
+    <li><div class="check-box"></div>Completed all six sessions of the Resilient Roots programme</li>
+    <li><div class="check-box"></div>Participated in the construction of a full Super Adobe dome from foundation to crown</li>
+    <li><div class="check-box"></div>Demonstrated competency in the TCTNS Barbed Wire Velcro seismic reinforcement technique</li>
+    <li><div class="check-box"></div>Participated in watershed and cistern design and construction</li>
+    <li><div class="check-box"></div>Committed to the Train-the-Trainer pathway</li>
+  </ul>
+
+  <div class="callout gold">
+    <div class="callout-label">What This Certificate Opens</div>
+    <p>As a certified Sovereign Earth-Architect you are eligible to serve as Site Foreman on future Resilient Roots builds, apply as Workshop Assistant in future cohorts, and enrol in the advanced Master Class. Most importantly — you have the knowledge to build for your own family and community, with your own hands, for the rest of your life. No one can take that from you.</p>
+  </div>
+
+  <div class="journal-block">
+    <h4>✍️ Final Reflection — The Architect's Covenant</h4>
+    <p style="font-size:0.9rem;color:var(--mid);margin-bottom:8px;">Write your commitment. What will you build next? Who will you teach? What does sovereign building mean to you now that you have done it with your hands?</p>
+    <div class="journal-lines">
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+      <div class="journal-line"></div><div class="journal-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GLOSSARY ═══════════════════════════════════════════════════════ -->
+<div class="page page-alt" id="glossary">
+  <div class="page-num">Reference</div>
+  <div class="section-tag">Quick Reference</div>
+  <h1 class="chapter">Builder's<br/><em>Glossary</em></h1>
+  <hr class="rule"/>
+
+  <div class="term-grid" style="max-width:100%;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+    <div class="term-card"><div class="term-word">Barbed Wire Velcro</div><div class="term-def">TCTNS technique of placing barbed wire between every bag course to create tensile reinforcement. The barbs grip the bags above and below, preventing lateral shear failure.</div></div>
+    <div class="term-card"><div class="term-word">Bio-Char</div><div class="term-def">Activated charcoal produced by burning organic material (coconut shells, wood) in low-oxygen conditions. Used in the filtration system to remove bacteria and odour from collected rainwater.</div></div>
+    <div class="term-card"><div class="term-word">Catenary Arch</div><div class="term-def">The curve formed by a hanging chain — mathematically the most efficient arch shape. Flipped upside down it becomes our dome, converting wind pressure into compression rather than tension.</div></div>
+    <div class="term-card"><div class="term-word">Compression</div><div class="term-def">The force that pushes materials together. Earth is extremely strong in compression — the weight of each course compacts and strengthens the courses below it.</div></div>
+    <div class="term-card"><div class="term-word">Corbelling</div><div class="term-def">The technique of laying each successive course slightly inward from the one below. Corbelling is what causes the dome to arc inward and eventually close at the crown.</div></div>
+    <div class="term-card"><div class="term-word">Dome Compass</div><div class="term-def">The custom-fabricated steel centre-pin and radius arm that controls the precise arc of every course. Without it, the dome drifts and cannot close at the crown.</div></div>
+    <div class="term-card"><div class="term-word">Marl</div><div class="term-def">A calcium carbonate-rich soil common in Jamaica, formed from ancient marine sediment. When properly mixed, an excellent Super Adobe fill material.</div></div>
+    <div class="term-card"><div class="term-word">Monolithic Structure</div><div class="term-def">A building where walls and roof are one continuous unit with no joints or seams. The source of the dome's hurricane resistance — there is no joint for wind to pry apart.</div></div>
+    <div class="term-card"><div class="term-word">Scratch Coat</div><div class="term-def">The first plaster layer applied to the raw bag surface. Scratched while wet to create a bonding surface for the finish coat. Provides initial UV and moisture protection.</div></div>
+    <div class="term-card"><div class="term-word">Sovereign Watershed</div><div class="term-def">The TCTNS design principle that every dome should include its own independent rainwater catchment and filtration system — providing potable water without dependence on external infrastructure.</div></div>
+    <div class="term-card"><div class="term-word">Super Adobe</div><div class="term-def">The earth construction method developed by architect Nader Khalili using continuous polypropylene tube bags filled with local soil, shaped into monolithic dome structures.</div></div>
+    <div class="term-card"><div class="term-word">Tamping</div><div class="term-def">The process of compacting a filled earth bag using a heavy tamping ram. Proper tamping compresses the earth to maximum density and flattens the bag into a stable, wide course.</div></div>
+    <div class="term-card"><div class="term-word">Tensile Strength</div><div class="term-def">The ability of a material to resist being pulled apart. Earth has low natural tensile strength — the Barbed Wire Velcro system adds the tensile reinforcement that earth alone lacks.</div></div>
+    <div class="term-card"><div class="term-word">Thermal Mass</div><div class="term-def">The ability of a material to absorb, store, and slowly release heat. Our 20-inch earth walls act as thermal batteries — absorbing daytime heat and releasing it at night, keeping interiors 5–10°C cooler than outside.</div></div>
+  </div>
+
+  <div style="margin-top:60px;padding-top:40px;border-top:2px solid var(--rule);text-align:center;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--teal-dark);margin-bottom:8px;">You Are a Sovereign Earth-Architect</div>
+    <div style="font-size:0.9rem;color:#999;margin-bottom:4px;">TasKiGi Creek Territory Nation State · Jamaica College of Wellness</div>
+    <div style="font-size:0.85rem;color:#bbb;font-family:'DM Mono',monospace;letter-spacing:0.08em;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d8acb9abb3b1bfb1bbaabdbdb398a8aab7acb7b6f6b5bd">[email&#160;protected]</a> · St. Thomas Parish, Jamaica · 2026</div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<div class="print-btn-wrap" id="printBtnWrap">
+  <button class="print-btn" onclick="window.print()">🖨️ Print Workbook</button>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── TOC SCROLL HIGHLIGHT ─────────────────────────────────────────────
+const sections = document.querySelectorAll('[id]');
+const tocItems = document.querySelectorAll('.toc-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocItems.forEach(item => item.classList.remove('active'));
+      const active = document.querySelector(`.toc-item[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+
+// ── PRINT PROTECTION ─────────────────────────────────────────────────
+// Block Ctrl+P / Cmd+P keyboard shortcut
+window.addEventListener('keydown', function(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+    if (!document.body.classList.contains('print-unlocked')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }
+});
+
+// Block right-click context menu
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+});
+
+// ── PRINT UNLOCK ─────────────────────────────────────────────────────
+// Secret unlock: type the passphrase anywhere on the page
+// Passphrase: "MATRIARCH" (case-insensitive)
+let keyBuffer = '';
+const PASSPHRASE = 'matriarch';
+document.addEventListener('keypress', function(e) {
+  keyBuffer += e.key.toLowerCase();
+  if (keyBuffer.length > PASSPHRASE.length) {
+    keyBuffer = keyBuffer.slice(-PASSPHRASE.length);
+  }
+  if (keyBuffer === PASSPHRASE) {
+    document.body.classList.add('print-unl
